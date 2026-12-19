@@ -1,0 +1,47 @@
+{
+  "chapter": "ch07",
+  "title": "增量同步与回补",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "source_rows": 500,
+  "batch_size": 50,
+  "interrupt_after": 73,
+  "idempotent": {
+    "expected_rows": 500,
+    "target_rows": 500,
+    "target_distinct_rows": 500,
+    "lost_rows": 0,
+    "duplicated_rows": 0,
+    "checksum_match": true,
+    "source_checksum": "1bfb151758713e8d",
+    "target_checksum": "1bfb151758713e8d",
+    "sync": {
+      "interrupted": true,
+      "resumed": true,
+      "completed": true,
+      "attempts": 523,
+      "replayed_rows": 450
+    }
+  },
+  "naive": {
+    "expected_rows": 500,
+    "target_rows": 523,
+    "target_distinct_rows": 500,
+    "lost_rows": 0,
+    "duplicated_rows": 23,
+    "checksum_match": true,
+    "source_checksum": "1bfb151758713e8d",
+    "target_checksum": "1bfb151758713e8d",
+    "sync": {
+      "interrupted": true,
+      "resumed": true,
+      "completed": true,
+      "attempts": 523,
+      "replayed_rows": 450
+    }
+  },
+  "expected_after_resume": {
+    "lost_rows": 0,
+    "duplicated_rows": 0
+  }
+}

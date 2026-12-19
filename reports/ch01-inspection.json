@@ -1,0 +1,375 @@
+{
+  "chapter": "ch01",
+  "title": "数据源体检",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "row_count": 200,
+  "check_count": 24,
+  "checks": [
+    {
+      "check_id": "H01",
+      "name": "主键缺失",
+      "dimension": "完整性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 7,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H02",
+      "name": "主键重复",
+      "dimension": "唯一性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 0,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H03",
+      "name": "主键格式",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 2,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H04",
+      "name": "客户主键缺失",
+      "dimension": "完整性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H05",
+      "name": "客户主键格式",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 2,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H06",
+      "name": "客户姓名空白",
+      "dimension": "规范性",
+      "sampling_method": "字段画像全量",
+      "anomaly_count": 6,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H07",
+      "name": "客户姓名超长",
+      "dimension": "有效性",
+      "sampling_method": "字段画像全量",
+      "anomaly_count": 2,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H08",
+      "name": "邮箱缺失",
+      "dimension": "完整性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H09",
+      "name": "邮箱格式",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 9,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H10",
+      "name": "邮箱规范形态",
+      "dimension": "规范性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 5,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H11",
+      "name": "手机号缺失",
+      "dimension": "完整性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H12",
+      "name": "手机号格式",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H13",
+      "name": "创建时间缺失",
+      "dimension": "完整性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 2,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H14",
+      "name": "创建时间格式",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H15",
+      "name": "更新时间越界",
+      "dimension": "时效性",
+      "sampling_method": "实施时间分层全量",
+      "anomaly_count": 2,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H16",
+      "name": "时间顺序颠倒",
+      "dimension": "一致性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H17",
+      "name": "金额缺失",
+      "dimension": "完整性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H18",
+      "name": "金额非数值",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H19",
+      "name": "金额越界",
+      "dimension": "有效性",
+      "sampling_method": "分位数分桶全量",
+      "anomaly_count": 4,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H20",
+      "name": "币种非法",
+      "dimension": "有效性",
+      "sampling_method": "全量扫描",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H21",
+      "name": "状态枚举非法",
+      "dimension": "有效性",
+      "sampling_method": "按状态分层全量",
+      "anomaly_count": 4,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H22",
+      "name": "渠道枚举非法",
+      "dimension": "有效性",
+      "sampling_method": "按渠道分层全量",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H23",
+      "name": "区域枚举非法",
+      "dimension": "有效性",
+      "sampling_method": "按区域分层全量",
+      "anomaly_count": 3,
+      "rows_evaluated": 200
+    },
+    {
+      "check_id": "H24",
+      "name": "数量非法",
+      "dimension": "有效性",
+      "sampling_method": "分位数分桶全量",
+      "anomaly_count": 4,
+      "rows_evaluated": 200
+    }
+  ],
+  "field_profiles": [
+    {
+      "field": "order_id",
+      "row_count": 200,
+      "non_null": 193,
+      "null_count": 7,
+      "distinct": 193,
+      "top_values": [
+        "ORD-000005",
+        "ORD-000006",
+        "ORD-000007"
+      ]
+    },
+    {
+      "field": "customer_id",
+      "row_count": 200,
+      "non_null": 197,
+      "null_count": 3,
+      "distinct": 196,
+      "top_values": [
+        "cust-xx",
+        "CUST-0001",
+        "CUST-0002"
+      ]
+    },
+    {
+      "field": "customer_name",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 199,
+      "top_values": [
+        "合成客户合成客户合成客户合成客户合成客户合成客户合成客户合成客户合成客户合成客户",
+        " 　合成客户乙客 ",
+        " 　合成客户亥成 "
+      ]
+    },
+    {
+      "field": "email",
+      "row_count": 200,
+      "non_null": 197,
+      "null_count": 3,
+      "distinct": 194,
+      "top_values": [
+        "bad-email",
+        "  USER0066@EXAMPLE.INVALID ",
+        "  USER0067@EXAMPLE.INVALID "
+      ]
+    },
+    {
+      "field": "phone",
+      "row_count": 200,
+      "non_null": 197,
+      "null_count": 3,
+      "distinct": 195,
+      "top_values": [
+        "12345",
+        "13800000001",
+        "13800000002"
+      ]
+    },
+    {
+      "field": "created_at",
+      "row_count": 200,
+      "non_null": 198,
+      "null_count": 2,
+      "distinct": 196,
+      "top_values": [
+        "2026/01/01 08:00",
+        "2026-01-01T03:25:00+08:00",
+        "2026-01-02T03:41:00+08:00"
+      ]
+    },
+    {
+      "field": "updated_at",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 197,
+      "top_values": [
+        "2025-01-01T00:00:00+08:00",
+        "2099-01-01T00:00:00+08:00",
+        "2026-01-03T15:42:00+08:00"
+      ]
+    },
+    {
+      "field": "amount",
+      "row_count": 200,
+      "non_null": 197,
+      "null_count": 3,
+      "distinct": 193,
+      "top_values": [
+        "abc",
+        "-10.00",
+        "999999.99"
+      ]
+    },
+    {
+      "field": "currency",
+      "row_count": 200,
+      "non_null": 198,
+      "null_count": 2,
+      "distinct": 2,
+      "top_values": [
+        "CNY",
+        "XYZ"
+      ]
+    },
+    {
+      "field": "status",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 6,
+      "top_values": [
+        "refunded",
+        "cancelled",
+        "paid"
+      ]
+    },
+    {
+      "field": "channel",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 4,
+      "top_values": [
+        "app",
+        "store",
+        "web"
+      ]
+    },
+    {
+      "field": "region",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 5,
+      "top_values": [
+        "east",
+        "south",
+        "north"
+      ]
+    },
+    {
+      "field": "qty",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 11,
+      "top_values": [
+        "8",
+        "7",
+        "6"
+      ]
+    },
+    {
+      "field": "unit_price",
+      "row_count": 200,
+      "non_null": 200,
+      "null_count": 0,
+      "distinct": 200,
+      "top_values": [
+        "100.44",
+        "105.47",
+        "108.70"
+      ]
+    }
+  ],
+  "total_anomalies_before": 82,
+  "anomaly_density_before": 0.017083,
+  "total_anomalies_after": 0,
+  "anomaly_density_after": 0.0
+}

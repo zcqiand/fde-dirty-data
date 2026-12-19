@@ -1,0 +1,356 @@
+{
+  "chapter": "ch03",
+  "title": "契约式接入",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "contract_version": "1.0.0",
+  "contract_fields": 14,
+  "evolution_policies": [
+    "additive-optional",
+    "breaking-major",
+    "deprecate-two-minor"
+  ],
+  "violations_injected": 42,
+  "alerts_triggered": 42,
+  "alert_trigger_rate": 1.0,
+  "false_alarm_rows": 0,
+  "false_alarm_rate": 0.0,
+  "scenarios": [
+    {
+      "field": "order_id",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "order_id.required"
+      ]
+    },
+    {
+      "field": "order_id",
+      "injected": "BAD",
+      "detected": true,
+      "codes": [
+        "order_id.pattern"
+      ]
+    },
+    {
+      "field": "order_id",
+      "injected": "ORD-1",
+      "detected": true,
+      "codes": [
+        "order_id.pattern"
+      ]
+    },
+    {
+      "field": "customer_id",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "customer_id.required"
+      ]
+    },
+    {
+      "field": "customer_id",
+      "injected": "bad",
+      "detected": true,
+      "codes": [
+        "customer_id.pattern"
+      ]
+    },
+    {
+      "field": "customer_id",
+      "injected": "CUST-1",
+      "detected": true,
+      "codes": [
+        "customer_id.pattern"
+      ]
+    },
+    {
+      "field": "customer_name",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "customer_name.required"
+      ]
+    },
+    {
+      "field": "customer_name",
+      "injected": "x",
+      "detected": true,
+      "codes": [
+        "customer_name.length"
+      ]
+    },
+    {
+      "field": "customer_name",
+      "injected": "合成客户合成客户合成客户合成客户合成客户合成客户合成客户合成客户合成客户合成客户",
+      "detected": true,
+      "codes": [
+        "customer_name.length"
+      ]
+    },
+    {
+      "field": "email",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "email.required"
+      ]
+    },
+    {
+      "field": "email",
+      "injected": "not-an-email",
+      "detected": true,
+      "codes": [
+        "email.pattern"
+      ]
+    },
+    {
+      "field": "email",
+      "injected": "also-bad",
+      "detected": true,
+      "codes": [
+        "email.pattern"
+      ]
+    },
+    {
+      "field": "phone",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "phone.required"
+      ]
+    },
+    {
+      "field": "phone",
+      "injected": "123",
+      "detected": true,
+      "codes": [
+        "phone.pattern"
+      ]
+    },
+    {
+      "field": "phone",
+      "injected": "1380000",
+      "detected": true,
+      "codes": [
+        "phone.pattern"
+      ]
+    },
+    {
+      "field": "created_at",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "created_at.required"
+      ]
+    },
+    {
+      "field": "created_at",
+      "injected": "2026/01/01 08:00",
+      "detected": true,
+      "codes": [
+        "created_at.format"
+      ]
+    },
+    {
+      "field": "created_at",
+      "injected": "2026-13-40T99:99:99+08:00",
+      "detected": true,
+      "codes": [
+        "created_at.format"
+      ]
+    },
+    {
+      "field": "updated_at",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "updated_at.required"
+      ]
+    },
+    {
+      "field": "updated_at",
+      "injected": "not-a-date",
+      "detected": true,
+      "codes": [
+        "updated_at.format"
+      ]
+    },
+    {
+      "field": "updated_at",
+      "injected": "2025-01-01T00:00:00+08:00",
+      "detected": true,
+      "codes": [
+        "updated_at.order"
+      ]
+    },
+    {
+      "field": "amount",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "amount.required"
+      ]
+    },
+    {
+      "field": "amount",
+      "injected": "abc",
+      "detected": true,
+      "codes": [
+        "amount.type"
+      ]
+    },
+    {
+      "field": "amount",
+      "injected": "-5.00",
+      "detected": true,
+      "codes": [
+        "amount.range"
+      ]
+    },
+    {
+      "field": "currency",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "currency.required"
+      ]
+    },
+    {
+      "field": "currency",
+      "injected": "XYZ",
+      "detected": true,
+      "codes": [
+        "currency.enum"
+      ]
+    },
+    {
+      "field": "currency",
+      "injected": "USD",
+      "detected": true,
+      "codes": [
+        "currency.enum"
+      ]
+    },
+    {
+      "field": "status",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "status.required"
+      ]
+    },
+    {
+      "field": "status",
+      "injected": "UNKNOWN",
+      "detected": true,
+      "codes": [
+        "status.enum"
+      ]
+    },
+    {
+      "field": "status",
+      "injected": "refund_pending",
+      "detected": true,
+      "codes": [
+        "status.enum"
+      ]
+    },
+    {
+      "field": "channel",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "channel.required"
+      ]
+    },
+    {
+      "field": "channel",
+      "injected": "fax",
+      "detected": true,
+      "codes": [
+        "channel.enum"
+      ]
+    },
+    {
+      "field": "channel",
+      "injected": "post",
+      "detected": true,
+      "codes": [
+        "channel.enum"
+      ]
+    },
+    {
+      "field": "region",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "region.required"
+      ]
+    },
+    {
+      "field": "region",
+      "injected": "mars",
+      "detected": true,
+      "codes": [
+        "region.enum"
+      ]
+    },
+    {
+      "field": "region",
+      "injected": "polar",
+      "detected": true,
+      "codes": [
+        "region.enum"
+      ]
+    },
+    {
+      "field": "qty",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "qty.required"
+      ]
+    },
+    {
+      "field": "qty",
+      "injected": "many",
+      "detected": true,
+      "codes": [
+        "qty.type"
+      ]
+    },
+    {
+      "field": "qty",
+      "injected": "0",
+      "detected": true,
+      "codes": [
+        "qty.range"
+      ]
+    },
+    {
+      "field": "unit_price",
+      "injected": "",
+      "detected": true,
+      "codes": [
+        "unit_price.required"
+      ]
+    },
+    {
+      "field": "unit_price",
+      "injected": "abc",
+      "detected": true,
+      "codes": [
+        "unit_price.type"
+      ]
+    },
+    {
+      "field": "unit_price",
+      "injected": "0.00",
+      "detected": true,
+      "codes": [
+        "unit_price.range"
+      ]
+    }
+  ]
+}

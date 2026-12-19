@@ -1,0 +1,108 @@
+{
+  "chapter": "ch02",
+  "title": "异常 schema 注入器",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "clean_rows": 200,
+  "kind_count": 12,
+  "parse_failure_rate_before": 0.0,
+  "parse_failure_rate_after": 0.51875,
+  "per_kind": [
+    {
+      "kind": "missing_required_column",
+      "row_level": false,
+      "total_rows": 200,
+      "failed_rows": 200,
+      "parse_failure_rate": 1.0,
+      "file_error": "header_mismatch"
+    },
+    {
+      "kind": "renamed_column",
+      "row_level": false,
+      "total_rows": 200,
+      "failed_rows": 200,
+      "parse_failure_rate": 1.0,
+      "file_error": "header_mismatch"
+    },
+    {
+      "kind": "duplicate_header_column",
+      "row_level": false,
+      "total_rows": 200,
+      "failed_rows": 200,
+      "parse_failure_rate": 1.0,
+      "file_error": "header_mismatch"
+    },
+    {
+      "kind": "extra_unknown_column",
+      "row_level": false,
+      "total_rows": 200,
+      "failed_rows": 200,
+      "parse_failure_rate": 1.0,
+      "file_error": "header_mismatch"
+    },
+    {
+      "kind": "bom_prefix",
+      "row_level": false,
+      "total_rows": 200,
+      "failed_rows": 200,
+      "parse_failure_rate": 1.0,
+      "file_error": "bom"
+    },
+    {
+      "kind": "delimiter_swap",
+      "row_level": false,
+      "total_rows": 200,
+      "failed_rows": 200,
+      "parse_failure_rate": 1.0,
+      "file_error": "header_mismatch"
+    },
+    {
+      "kind": "truncated_rows",
+      "row_level": true,
+      "total_rows": 200,
+      "failed_rows": 5,
+      "parse_failure_rate": 0.025,
+      "file_error": null
+    },
+    {
+      "kind": "type_mismatch_value",
+      "row_level": true,
+      "total_rows": 200,
+      "failed_rows": 8,
+      "parse_failure_rate": 0.04,
+      "file_error": null
+    },
+    {
+      "kind": "null_in_required",
+      "row_level": true,
+      "total_rows": 200,
+      "failed_rows": 8,
+      "parse_failure_rate": 0.04,
+      "file_error": null
+    },
+    {
+      "kind": "bad_date_format",
+      "row_level": true,
+      "total_rows": 200,
+      "failed_rows": 8,
+      "parse_failure_rate": 0.04,
+      "file_error": null
+    },
+    {
+      "kind": "invalid_enum_value",
+      "row_level": true,
+      "total_rows": 200,
+      "failed_rows": 8,
+      "parse_failure_rate": 0.04,
+      "file_error": null
+    },
+    {
+      "kind": "swapped_columns",
+      "row_level": true,
+      "total_rows": 200,
+      "failed_rows": 8,
+      "parse_failure_rate": 0.04,
+      "file_error": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "project": "fde-dirty-data",
+  "current_task": "xr-know-030 第 1-7 章教学实验台建仓完成，等待冻结 tag 与 handoff 导出",
+  "done": [
+    "脚手架生成（stack=python，Python >=3.10 兼容调整 + pythonpath=src）",
+    "TDD red→green：tests/test_ch01..ch07 先红后绿，25 条测试全过",
+    "ch01-ch07 实现与 17 个 fn 子项锚点 @impl 落盘",
+    "reports/ch01-ch07 + reports/summary.json 生成且重跑字节一致",
+    "功能树 / 需求 / 设计 / 流程 / chapter-map / README / version-lock 补齐"
+  ],
+  "next": "冻结 tag 并导出 handoff.json，校验三件事后交回 xr-knowledge-suite",
+  "open_questions": [],
+  "dont": [
+    "不要改 .harness/stack.json 让门变松",
+    "不要手写 .state/trace.json",
+    "不要给 skip 的测试挂功能 ID",
+    "不要使用或模仿真实客户数据/真实事故/真实公司系统"
+  ],
+  "last_gate_passed_at": null
+}

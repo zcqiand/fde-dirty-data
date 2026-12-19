@@ -1,0 +1,91 @@
+{
+  "chapter": "ch06",
+  "title": "编码 / 时区 / 金额精度",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "trap_case_count": 12,
+  "trap_case_passed": 12,
+  "trap_cases": [
+    {
+      "case_id": "ENC-01",
+      "category": "encoding",
+      "description": "GBK 字节被误按 latin-1 解码",
+      "passed": true
+    },
+    {
+      "case_id": "ENC-02",
+      "category": "encoding",
+      "description": "UTF-8 BOM 未剥离",
+      "passed": true
+    },
+    {
+      "case_id": "ENC-03",
+      "category": "encoding",
+      "description": "首尾全角/半角空白未清理",
+      "passed": true
+    },
+    {
+      "case_id": "ENC-04",
+      "category": "encoding",
+      "description": "首尾半角空格未清理",
+      "passed": true
+    },
+    {
+      "case_id": "TZ-01",
+      "category": "timezone",
+      "description": "+08:00 偏移被忽略，造成为 UTC 的错位",
+      "passed": true
+    },
+    {
+      "case_id": "TZ-02",
+      "category": "timezone",
+      "description": "UTC Z 标记的正常基线",
+      "passed": true
+    },
+    {
+      "case_id": "TZ-03",
+      "category": "timezone",
+      "description": "naive 本地时间需要按 +08:00 解释",
+      "passed": true
+    },
+    {
+      "case_id": "TZ-04",
+      "category": "timezone",
+      "description": "-05:00 偏移被忽略，造成为 UTC 的错位",
+      "passed": true
+    },
+    {
+      "case_id": "MON-01",
+      "category": "money",
+      "description": "0.1 + 0.2 的二进制浮点误差",
+      "passed": true
+    },
+    {
+      "case_id": "MON-02",
+      "category": "money",
+      "description": "四舍五入边界 1.005 + 0.005",
+      "passed": true
+    },
+    {
+      "case_id": "MON-03",
+      "category": "money",
+      "description": "大额累加精度漂移",
+      "passed": true
+    },
+    {
+      "case_id": "MON-04",
+      "category": "money",
+      "description": "半值进位 0.105 + 0.105",
+      "passed": true
+    }
+  ],
+  "encoding_total": 4,
+  "encoding_fixed": 4,
+  "timezone_total": 40,
+  "timezone_misalignment_before": 30,
+  "timezone_misalignment_after": 0,
+  "money_rows": 200,
+  "money_expected_total": "277322.89",
+  "money_diff_before": "0.000000000200",
+  "money_diff_after": "0.00"
+}

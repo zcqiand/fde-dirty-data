@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "repo": "fde-dirty-data",
+  "title": "脏数据与异常 schema 注入实验台",
+  "chapters_served": [
+    "第 1-7 章"
+  ],
+  "synthetic_data": true,
+  "seed": 20261219,
+  "generated_by": "python scripts/make_reports.py",
+  "chapters": [
+    {
+      "chapter": "ch01",
+      "title": "数据源体检",
+      "report": "reports/ch01-inspection.json",
+      "headline": {
+        "anomaly_density_before": 0.017083,
+        "anomaly_density_after": 0.0
+      }
+    },
+    {
+      "chapter": "ch02",
+      "title": "异常 schema 注入器",
+      "report": "reports/ch02-injection.json",
+      "headline": {
+        "parse_failure_rate_before": 0.0,
+        "parse_failure_rate_after": 0.51875
+      }
+    },
+    {
+      "chapter": "ch03",
+      "title": "契约式接入",
+      "report": "reports/ch03-contract.json",
+      "headline": {
+        "alert_trigger_rate": 1.0,
+        "false_alarm_rate": 0.0
+      }
+    },
+    {
+      "chapter": "ch04",
+      "title": "语义漂移",
+      "report": "reports/ch04-drift.json",
+      "headline": {
+        "detection_rate": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "chapter": "ch05",
+      "title": "主键与实体对齐",
+      "report": "reports/ch05-entity.json",
+      "headline": {
+        "duplicate_rate_before": 0.15,
+        "duplicate_rate_after": 0.0,
+        "mis_merge_rate_after": 0.0
+      }
+    },
+    {
+      "chapter": "ch06",
+      "title": "编码 / 时区 / 金额精度",
+      "report": "reports/ch06-precision.json",
+      "headline": {
+        "money_diff_before": "0.000000000200",
+        "money_diff_after": "0.00",
+        "timezone_misalignment_before": 30,
+        "timezone_misalignment_after": 0
+      }
+    },
+    {
+      "chapter": "ch07",
+      "title": "增量同步与回补",
+      "report": "reports/ch07-incremental.json",
+      "headline": {
+        "idempotent_lost_rows": 0,
+        "idempotent_duplicated_rows": 0,
+        "naive_duplicated_rows": 23
+      }
+    }
+  ]
+}

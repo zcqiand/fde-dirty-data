@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version_lock": {
+    "python": ">=3.10",
+    "pytest": "9.2.0",
+    "ruff": "0.15.21",
+    "mypy": "1.20.2"
+  },
+  "runtime_dependencies": [],
+  "dev_dependencies": {
+    "pytest": "9.2.0"
+  },
+  "note": "运行时零第三方依赖（标准库 csv/json/sqlite3/decimal/datetime）；pytest 仅用于测试与 trace 采集。"
+}

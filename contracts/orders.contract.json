@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "pattern": "^ORD-\\d{6}$"
+      },
+      "evolution": "breaking-major",
+      "description": "订单主键，六位数字编号"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "pattern": "^CUST-\\d{4}$"
+      },
+      "evolution": "breaking-major",
+      "description": "客户主键，四位数字编号"
+    },
+    {
+      "name": "customer_name",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "min_length": 2,
+        "max_length": 20
+      },
+      "evolution": "additive-optional",
+      "description": "合成客户姓名"
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      },
+      "evolution": "additive-optional",
+      "description": "联系邮箱"
+    },
+    {
+      "name": "phone",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "pattern": "^1\\d{10}$"
+      },
+      "evolution": "additive-optional",
+      "description": "手机号，1 开头 11 位数字"
+    },
+    {
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": false,
+      "constraints": {
+        "format": "iso8601"
+      },
+      "evolution": "breaking-major",
+      "description": "创建时间，带时区偏移的 ISO 8601"
+    },
+    {
+      "name": "updated_at",
+      "type": "datetime",
+      "nullable": false,
+      "constraints": {
+        "format": "iso8601"
+      },
+      "evolution": "breaking-major",
+      "description": "更新时间，不得早于创建时间"
+    },
+    {
+      "name": "amount",
+      "type": "decimal",
+      "nullable": false,
+      "constraints": {
+        "min": "0.01",
+        "max": "100000.00"
+      },
+      "evolution": "breaking-major",
+      "description": "订单金额，十进制两位小数"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "enum": [
+          "CNY"
+        ]
+      },
+      "evolution": "deprecate-two-minor",
+      "description": "币种代码，缩窄枚举走破坏性版本，废弃值保留两个次版本"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "enum": [
+          "paid",
+          "pending",
+          "shipped",
+          "cancelled",
+          "refunded"
+        ]
+      },
+      "evolution": "deprecate-two-minor",
+      "description": "订单状态枚举"
+    },
+    {
+      "name": "channel",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "enum": [
+          "web",
+          "app",
+          "store"
+        ]
+      },
+      "evolution": "deprecate-two-minor",
+      "description": "下单渠道枚举"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "nullable": false,
+      "constraints": {
+        "enum": [
+          "north",
+          "south",
+          "east",
+          "west"
+        ]
+      },
+      "evolution": "deprecate-two-minor",
+      "description": "区域枚举"
+    },
+    {
+      "name": "qty",
+      "type": "integer",
+      "nullable": false,
+      "constraints": {
+        "min": 1,
+        "max": 100
+      },
+      "evolution": "breaking-major",
+      "description": "购买数量"
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "nullable": false,
+      "constraints": {
+        "min": "0.01",
+        "max": "10000.00"
+      },
+      "evolution": "breaking-major",
+      "description": "单价，十进制两位小数"
+    }
+  ]
+}

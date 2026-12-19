@@ -1,0 +1,111 @@
+{
+  "chapter": "ch04",
+  "title": "语义漂移",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "threshold_table": [
+    {
+      "rule_id": "DR-01",
+      "drift_kind": "unit_scale",
+      "field": "amount",
+      "statistic": "mean_relative_shift",
+      "threshold": 0.4,
+      "description": "金额单位换算（元/分）导致均值相对偏移超过 40%"
+    },
+    {
+      "rule_id": "DR-02",
+      "drift_kind": "enum_vocabulary",
+      "field": "status",
+      "statistic": "unseen_value_ratio",
+      "threshold": 0.02,
+      "description": "状态枚举词表出现超过 2% 的基线未见取值"
+    },
+    {
+      "rule_id": "DR-03",
+      "drift_kind": "date_format_semantic",
+      "field": "created_at",
+      "statistic": "format_mismatch_ratio",
+      "threshold": 0.05,
+      "description": "时间字段脱离 ISO 8601 形态（如切到 epoch 秒）超过 5%"
+    },
+    {
+      "rule_id": "DR-04",
+      "drift_kind": "currency_switch",
+      "field": "currency",
+      "statistic": "dominant_share_change",
+      "threshold": 0.4,
+      "description": "主币种占比变化超过 40 个百分点"
+    },
+    {
+      "rule_id": "DR-05",
+      "drift_kind": "distribution_skew",
+      "field": "qty",
+      "statistic": "mean_relative_shift",
+      "threshold": 0.4,
+      "description": "数量分布均值相对偏移超过 40%"
+    },
+    {
+      "rule_id": "DR-06",
+      "drift_kind": "token_case_rename",
+      "field": "region",
+      "statistic": "unseen_value_ratio",
+      "threshold": 0.02,
+      "description": "区域词表出现超过 2% 的基线未见取值（含大小写改写）"
+    }
+  ],
+  "baseline_rows": 200,
+  "windows_tested": 10,
+  "false_alarm_windows": 0,
+  "false_positive_rate": 0.0,
+  "injected": [
+    {
+      "kind": "unit_scale",
+      "expected_rule": "DR-01",
+      "detected": true,
+      "triggered_rules": [
+        "DR-01"
+      ]
+    },
+    {
+      "kind": "enum_vocabulary",
+      "expected_rule": "DR-02",
+      "detected": true,
+      "triggered_rules": [
+        "DR-02"
+      ]
+    },
+    {
+      "kind": "date_format_semantic",
+      "expected_rule": "DR-03",
+      "detected": true,
+      "triggered_rules": [
+        "DR-03"
+      ]
+    },
+    {
+      "kind": "currency_switch",
+      "expected_rule": "DR-04",
+      "detected": true,
+      "triggered_rules": [
+        "DR-04"
+      ]
+    },
+    {
+      "kind": "distribution_skew",
+      "expected_rule": "DR-05",
+      "detected": true,
+      "triggered_rules": [
+        "DR-05"
+      ]
+    },
+    {
+      "kind": "token_case_rename",
+      "expected_rule": "DR-06",
+      "detected": true,
+      "triggered_rules": [
+        "DR-06"
+      ]
+    }
+  ],
+  "detection_rate": 1.0
+}

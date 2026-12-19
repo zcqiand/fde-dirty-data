@@ -1,0 +1,78 @@
+{
+  "chapter": "ch05",
+  "title": "主键与实体对齐",
+  "synthetic_data": true,
+  "seed": 20261219,
+  "records_total": 200,
+  "true_entities": 170,
+  "duplicate_rate_before": 0.15,
+  "duplicate_rate_after": 0.0,
+  "mis_merge_rate_after": 0.0,
+  "clusters_after": 170,
+  "merges": 30,
+  "naive": {
+    "mode": "email_only",
+    "clusters": 189,
+    "duplicate_rate_after": 0.1,
+    "mis_merge_rate": 0.01
+  },
+  "naive_mis_merge_rate": 0.01,
+  "alignment_rules": [
+    {
+      "rule_id": "R1",
+      "name": "客户主键精确对齐",
+      "key": "customer_id",
+      "strength": 1,
+      "description": "两侧 customer_id 均非空且完全相等，最强规则"
+    },
+    {
+      "rule_id": "R2",
+      "name": "邮箱规范化对齐",
+      "key": "email",
+      "strength": 2,
+      "description": "trim+小写后的邮箱相等，且双方 customer_id 不冲突"
+    },
+    {
+      "rule_id": "R3",
+      "name": "手机号尾号对齐",
+      "key": "phone",
+      "strength": 3,
+      "description": "去分隔符后取后 7 位相等，且双方 customer_id 不冲突"
+    },
+    {
+      "rule_id": "R4",
+      "name": "姓名+区域对齐",
+      "key": "name_region",
+      "strength": 4,
+      "description": "规范化姓名与区域同时相等，且双方 customer_id 不冲突"
+    }
+  ],
+  "arbitration_table": [
+    {
+      "code": "VETO-ID",
+      "condition": "两侧 customer_id 均非空且不相等",
+      "decision": "禁止合并",
+      "description": "主键冲突一票否决，较弱规则不得跨越主键边界"
+    },
+    {
+      "code": "PRIORITY",
+      "condition": "多条规则给出同一候选簇",
+      "decision": "取最强等级规则结果",
+      "description": "规则强度 R1 > R2 > R3 > R4"
+    },
+    {
+      "code": "REVIEW-MULTI",
+      "condition": "同一条记录命中多个不同真实候选簇",
+      "decision": "转人工复核",
+      "description": "候选簇超过一个且无最强规则裁决时不自动合并"
+    }
+  ],
+  "conflicts": [
+    {
+      "code": "VETO-ID",
+      "rule": "R2",
+      "records": "A-031,A-032",
+      "decision": "禁止合并"
+    }
+  ]
+}
