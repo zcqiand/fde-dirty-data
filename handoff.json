@@ -1,0 +1,340 @@
+{
+  "_schema": "code-suite-handoff v1",
+  "_note": "写书的事实底，非逐字引用源。book 引用该 tag 的终态文件(带 source=)；此清单供作者对账建造顺序。",
+  "project": "fde-dirty-data",
+  "tag": "v0.1.0-20261219",
+  "stack": "python",
+  "gate_proof": {
+    "tag": "v0.1.0-20261219",
+    "checked_at": "2026-12-19T15:03:01+00:00",
+    "verified": true,
+    "all_green": true,
+    "method": "gate.py --all",
+    "gate_command": "D:\\qiand-life\\1-projects\\xr-code-suite\\scripts\\gate.py -p fde-dirty-data"
+  },
+  "function_tree": [
+    {
+      "fn_id": "M01.F01.I01",
+      "name": "体检项注册表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "name": "采样执行与字段画像",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I03",
+      "name": "异常密度对比",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "name": "12 类注入生成器",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "name": "严格解析与失败率对照",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "name": "契约文件生成与加载",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "name": "违约校验与报警触发率",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "name": "阈值表与规则引擎",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "name": "6 种漂移注入与检出读数",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F01.I01",
+      "name": "对齐规则集",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F01.I02",
+      "name": "冲突裁决与对齐读数",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M06.F01.I01",
+      "name": "编码陷阱与修复",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M06.F01.I02",
+      "name": "时区错位与修复",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M06.F01.I03",
+      "name": "金额精度与修复",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M06.F01.I04",
+      "name": "修复前后对账读数",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M07.F01.I01",
+      "name": "幂等键与断点续跑",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M07.F01.I02",
+      "name": "对账脚本与丢行重行读数",
+      "type": "接口",
+      "status": "已上线"
+    }
+  ],
+  "trace": [
+    {
+      "fn_id": "M01.F01.I01",
+      "tests": [
+        "tests/test_ch01_inspection.py::test_check_table_has_24_well_formed_checks",
+        "tests/test_ch01_inspection.py::test_dirty_dataset_anomaly_density_drops_after_remediation"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "tests": [
+        "tests/test_ch01_inspection.py::test_field_profiles_cover_all_fields"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I03",
+      "tests": [
+        "tests/test_ch01_inspection.py::test_dirty_dataset_anomaly_density_drops_after_remediation"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "tests": [
+        "tests/test_ch02_injection.py::test_twelve_injection_kinds_registered",
+        "tests/test_ch02_injection.py::test_every_injection_kind_causes_parse_failures"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "tests": [
+        "tests/test_ch02_injection.py::test_clean_csv_parses_with_zero_failures",
+        "tests/test_ch02_injection.py::test_every_injection_kind_causes_parse_failures",
+        "tests/test_ch02_injection.py::test_injection_report_compares_before_and_after_failure_rate"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "tests": [
+        "tests/test_ch03_contract.py::test_contract_roundtrip_and_fields",
+        "tests/test_ch03_contract.py::test_evolution_policy_allows_additive_optional_only"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "tests": [
+        "tests/test_ch03_contract.py::test_validate_row_flags_violations_on_clean_and_dirty_rows",
+        "tests/test_ch03_contract.py::test_contract_report_alert_trigger_rate"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "tests": [
+        "tests/test_ch04_drift.py::test_six_rules_and_threshold_table",
+        "tests/test_ch04_drift.py::test_clean_baseline_has_no_false_alarms"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "tests": [
+        "tests/test_ch04_drift.py::test_six_injected_drifts_detected_with_zero_false_positives"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I01",
+      "tests": [
+        "tests/test_ch05_entity.py::test_sources_contain_known_duplicates",
+        "tests/test_ch05_entity.py::test_entity_report_readings"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I02",
+      "tests": [
+        "tests/test_ch05_entity.py::test_full_alignment_removes_duplicates_without_false_merges",
+        "tests/test_ch05_entity.py::test_naive_email_only_alignment_has_false_merge",
+        "tests/test_ch05_entity.py::test_entity_report_readings"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I01",
+      "tests": [
+        "tests/test_ch06_precision.py::test_twelve_trap_cases_cover_three_categories",
+        "tests/test_ch06_precision.py::test_encoding_fixes_recover_synthetic_names"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I02",
+      "tests": [
+        "tests/test_ch06_precision.py::test_timezone_misalignment_fixed_to_zero"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I03",
+      "tests": [
+        "tests/test_ch06_precision.py::test_money_reconciliation_diff_fixed_to_zero"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I04",
+      "tests": [
+        "tests/test_ch06_precision.py::test_money_reconciliation_diff_fixed_to_zero"
+      ]
+    },
+    {
+      "fn_id": "M07.F01.I01",
+      "tests": [
+        "tests/test_ch07_incremental.py::test_source_rows_have_unique_ids",
+        "tests/test_ch07_incremental.py::test_interrupted_idempotent_resume_loses_and_duplicates_zero"
+      ]
+    },
+    {
+      "fn_id": "M07.F01.I02",
+      "tests": [
+        "tests/test_ch07_incremental.py::test_interrupted_idempotent_resume_loses_and_duplicates_zero",
+        "tests/test_ch07_incremental.py::test_reconcile_detects_missing_rows"
+      ]
+    }
+  ],
+  "source_index": [
+    {
+      "fn_id": "M01.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\inspector.py"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\inspector.py"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I03",
+      "source_paths": [
+        "src\\fde_dirty_data\\inspector.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\injector.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\injector.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\contract.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\contract.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\drift.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\drift.py"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\entity.py"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\entity.py"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\precision.py"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\precision.py"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I03",
+      "source_paths": [
+        "src\\fde_dirty_data\\precision.py"
+      ]
+    },
+    {
+      "fn_id": "M06.F01.I04",
+      "source_paths": [
+        "src\\fde_dirty_data\\precision.py"
+      ]
+    },
+    {
+      "fn_id": "M07.F01.I01",
+      "source_paths": [
+        "src\\fde_dirty_data\\incremental.py"
+      ]
+    },
+    {
+      "fn_id": "M07.F01.I02",
+      "source_paths": [
+        "src\\fde_dirty_data\\incremental.py"
+      ]
+    }
+  ]
+}
