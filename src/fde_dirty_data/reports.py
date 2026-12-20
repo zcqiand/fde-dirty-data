@@ -18,6 +18,7 @@ from . import (
     inspector,
     precision,
     synthetic,
+    tabular,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +60,7 @@ def build_all(out_dir: Path | None = None) -> dict[str, object]:
         "anomaly_density_before": before["anomaly_density"],
         "total_anomalies_after": after["total_anomalies"],
         "anomaly_density_after": after["anomaly_density"],
+        "parquet_roundtrip": tabular.parquet_roundtrip(dirty, synthetic.FIELDS),
     }
     ch02_metrics = injector.injection_report(clean)
     ch02: dict[str, object] = {

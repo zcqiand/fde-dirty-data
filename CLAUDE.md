@@ -11,7 +11,7 @@
 ## 2. 铁律
 
 - **TDD**：每个模块先写失败测试 → 跑确认失败 → 实现 → 跑确认绿 → commit
-- **版本钉死**：依赖与 `version-lock.json` 的 `version_lock` 一致；运行期零第三方依赖，仅测试需要 pytest
+- **版本钉死**：依赖与 `version-lock.json` 的 `version_lock` 一致；运行期依赖 pandas/numpy/pyarrow（3.11+），测试需要 pytest
 - **tag 即放行**：全量回归绿后打 `v<MAJOR>.<MINOR>.<PATCH>-<YYYYMMDD>`
 - **mock-friendly**：安装 + 测试必须在无 Key、无 Docker、无网下全绿
 - **确定性**：固定种子、报告不含墙钟时间戳，同输入同输出
@@ -24,7 +24,7 @@
 
 ## 3. 技术栈与版本（钉死于 version-lock.json）
 
-Python 3.10+（3.10.11 / 3.11.7 实测）/ ruff 0.15.21 / mypy(strict) / pytest 9.2.0。明细见 `version-lock.json` 与 README.md 技术栈表。
+Python 3.11+（3.11.7 实测）/ pandas 2.3.3 + numpy 2.4.6 + pyarrow 26.0.1 / ruff 0.15.21 / mypy(strict) / pytest 9.2.0。明细见 `version-lock.json` 与 README.md 技术栈表。
 
 门禁命令见 `.harness/stack.json`。**不要改它来让门变松。**
 

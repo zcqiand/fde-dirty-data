@@ -6,12 +6,12 @@
 
 ## 快速开始
 
-要求：Python 3.10+（3.10.11 / 3.11.7 实测）、无 Docker、无外网、无 API key。运行期零第三方依赖，仅测试需要 pytest。
+要求：Python 3.11+（3.11.7 实测）、无 Docker、无外网、无 API key。运行期依赖 pandas==2.3.3、numpy==2.4.6、pyarrow==26.0.1，测试需要 pytest==9.2.0。
 
 ```bash
 # 在仓根（output/fde-dirty-data）执行
-python -m pip install -r requirements.txt   # 仅测试框架 pytest==9.2.0；运行期零依赖
-python -m pytest -q                         # 全量测试（25 条）
+python -m pip install -r requirements.txt   # 运行期 pandas/numpy/pyarrow + 测试 pytest==9.2.0
+python -m pytest -q                         # 全量测试（27 条，强制 Python 3.11 可经 scripts/run_pytest.py）
 python scripts/make_reports.py              # 重跑 ch01-ch07 读数到 reports/ 与 reports/summary.json
 ```
 
@@ -26,7 +26,7 @@ python scripts/gate.py -p fde-dirty-data    # exit 0 为全绿
 
 | 章 | 主题 | 读数类型（书侧引用口径） | 报告文件 |
 |---|---|---|---|
-| ch01 | 数据源体检 | 24 项体检表（采样方法、字段画像、异常计数）+ 体检前后同一数据集异常密度对比 | reports/ch01-inspection.json |
+| ch01 | 数据源体检 | 24 项体检表（采样方法、字段画像、异常计数）+ 体检前后同一数据集异常密度对比 + pandas/pyarrow parquet 往返校验（200 行） | reports/ch01-inspection.json |
 | ch02 | 异常 schema 注入器 | 12 类异常注入生成器 + 注入前后解析失败率对照 | reports/ch02-injection.json |
 | ch03 | 契约式接入 | 字段级契约文件（类型/可空/值域/演进策略）+ 违约报警触发率 | reports/ch03-contract.json |
 | ch04 | 语义漂移 | 漂移检测规则与阈值表 + 注入 6 种语义漂移后的检出率与误报率 | reports/ch04-drift.json |
@@ -39,7 +39,7 @@ python scripts/gate.py -p fde-dirty-data    # exit 0 为全绿
 
 ## 功能特性
 
-- ch01 体检：24 项 H01-H24 体检表（覆盖完整性/唯一性/有效性/规范性/时效性/一致性）、14 字段画像、异常密度 = 异常总数 /（行数 × 24）。
+- ch01 体检：24 项 H01-H24 体检表（覆盖完整性/唯一性/有效性/规范性/时效性/一致性）、14 字段画像（pandas 计算）、异常密度 = 异常总数 /（行数 × 24）、200 行 pandas DataFrame 经 pyarrow 写读 parquet 后逐字节回环相等。
 - ch02 注入：12 类结构级与行级异常（缺列、改名、重复表头、多余列、BOM、分隔符、截断行、类型错、必填空、日期格式、枚举非法、列交换）；严格解析器同时校验表头与字段契约。
 - ch03 契约：`contracts/orders.contract.json` 字段级契约（14 字段，含类型/可空/值域/演进策略）；`check_evolution` 只放行可空新增；42 个注入违例的报警触发率与误报率。
 - ch04 漂移：6 条规则与阈值表（金额单位、枚举词表、日期语义、币种切换、分布均值、区域词表）；6 种注入的检出率 + 基线切窗误报率。
@@ -51,8 +51,8 @@ python scripts/gate.py -p fde-dirty-data    # exit 0 为全绿
 
 | 技术 | 版本 | 说明 |
 |---|---|---|
-| Python | >=3.10（3.10.11 / 3.11.7 实测） | 建议栈为 Python 3.11+；为兼容本机默认解释器调整为 >=3.10 |
-| 运行期依赖 | 无 | 使用标准库 csv/json/sqlite3/decimal/datetime（未引入 pandas/pyarrow，保证无网零依赖可重跑） |
+| Python | >=3.11（3.11.7 实测） | 已去掉 3.10 降级；测试经 scripts/run_pytest.py 固定用 3.11 |
+| 运行期依赖 | pandas==2.3.3 / numpy==2.4.6 / pyarrow==26.0.1 | 字段画像与聚合使用 pandas，parquet 往返使用 pyarrow；csv/sqlite3/decimal 仍用于注入、契约、增量对账 |
 | pytest | 9.2.0 | 测试 + trace 标记采集（requirements.txt 与 version-lock.json 钉版本） |
 | ruff / mypy | 0.15.21 / 1.20.2 | suite 门禁 L1/L2/L3（见 .harness/stack.json） |
 

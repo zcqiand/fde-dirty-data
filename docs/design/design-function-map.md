@@ -8,7 +8,7 @@
 | 功能子项 ID | 页面/组件 | 接口 | 数据表 | 权限码 | 设计稿 | 状态 |
 |---|---|---|---|---|---|---|
 | M01.F01.I01 | — | inspector.CHECKS | 内存合成行 | — | src/fde_dirty_data/inspector.py | 已上线 |
-| M01.F01.I02 | — | inspector.run_checks / field_profiles | 内存合成行 | — | src/fde_dirty_data/inspector.py | 已上线 |
+| M01.F01.I02 | — | inspector.run_checks / field_profiles（pandas） / tabular.parquet_roundtrip | 内存合成行 + parquet 字节 | — | src/fde_dirty_data/inspector.py, tabular.py | 已上线 |
 | M01.F01.I03 | — | inspector.anomaly_density / inspect_dataset | 内存合成行 | — | src/fde_dirty_data/inspector.py | 已上线 |
 | M02.F01.I01 | — | injector.ANOMALY_KINDS / inject_csv | 内存 CSV 文本 | — | src/fde_dirty_data/injector.py | 已上线 |
 | M02.F01.I02 | — | injector.parse_csv_strict / injection_report | 内存 CSV 文本 | — | src/fde_dirty_data/injector.py | 已上线 |

@@ -10,6 +10,10 @@ from collections.abc import Sequence
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
+import pandas as pd
+
+from . import tabular
+
 SEED = 20261219
 ROW_COUNT = 200
 FIELDS = (
@@ -76,6 +80,11 @@ def clean_rows(count: int = ROW_COUNT, seed: int = SEED) -> list[dict[str, str]]
     return rows
 
 
+def clean_frame(count: int = ROW_COUNT, seed: int = SEED) -> pd.DataFrame:
+    """生成规范订单 DataFrame（pandas；列与 FIELDS 一致）。"""
+    return tabular.rows_frame(clean_rows(count, seed), FIELDS)
+
+
 def dirty_rows(count: int = ROW_COUNT, seed: int = SEED) -> list[dict[str, str]]:
     """在规范数据上注入 24 项体检可发现的脏数据。"""
     rows = [dict(r) for r in clean_rows(count, seed)]
@@ -131,6 +140,11 @@ def dirty_rows(count: int = ROW_COUNT, seed: int = SEED) -> list[dict[str, str]]
     for idx in (135, 136, 137, 138):
         rows[idx]["qty"] = "many" if idx % 2 == 0 else "0"
     return rows
+
+
+def dirty_frame(count: int = ROW_COUNT, seed: int = SEED) -> pd.DataFrame:
+    """生成注入脏数据后的 DataFrame（pandas；列与 FIELDS 一致）。"""
+    return tabular.rows_frame(dirty_rows(count, seed), FIELDS)
 
 
 def remediate(rows: Sequence[dict[str, str]]) -> list[dict[str, str]]:

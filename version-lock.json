@@ -1,14 +1,32 @@
 {
   "schema": 1,
   "version_lock": {
-    "python": ">=3.10",
+    "python": ">=3.11",
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1",
     "pytest": "9.2.0",
     "ruff": "0.15.21",
     "mypy": "1.20.2"
   },
-  "runtime_dependencies": [],
+  "runtime_dependencies": [
+    {
+      "name": "pandas",
+      "version": "2.3.3"
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.6"
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1"
+    }
+  ],
   "dev_dependencies": {
-    "pytest": "9.2.0"
+    "pytest": "9.2.0",
+    "pandas-stubs": "2.3.3.260113",
+    "pyarrow-stubs": "26.0.1.20261216"
   },
-  "note": "运行时零第三方依赖（标准库 csv/json/sqlite3/decimal/datetime）；pytest 仅用于测试与 trace 采集。"
+  "note": "pandas + pyarrow 处理合成订单数据（DataFrame 画像/漂移统计与 Parquet 读写回环）。Python >=3.11。无外部服务。"
 }

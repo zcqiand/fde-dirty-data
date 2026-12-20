@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 
-from . import synthetic
+from . import synthetic, tabular
 
 REFERENCE_NOW = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone(timedelta(hours=8)))
 _LOCAL_TZ = timezone(timedelta(hours=8))
@@ -230,20 +230,24 @@ def run_checks(rows: Sequence[dict[str, str]]) -> list[CheckResult]:
 
 
 def field_profiles(rows: Sequence[dict[str, str]]) -> list[dict[str, object]]:
-    """生成字段画像：非空数、空值数、去重值数、高频样例值。"""
+    """用 pandas 生成字段画像：非空数、空值数、去重值数、高频样例值。"""
+    frame = tabular.rows_frame(rows, synthetic.FIELDS)
+    row_count = int(frame.shape[0])
     profiles: list[dict[str, object]] = []
     for name in synthetic.FIELDS:
-        values = [row.get(name, "") for row in rows]
-        non_null = [v for v in values if v != ""]
-        counts = Counter(non_null)
-        top_values = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+        series = frame[name]
+        non_null_series = series[series != ""]
+        counts = non_null_series.value_counts()
+        items = [(str(value), int(count)) for value, count in counts.items()]
+        top_values = sorted(items, key=lambda kv: (-kv[1], kv[0]))[:3]
+        non_null = int(non_null_series.shape[0])
         profiles.append(
             {
                 "field": name,
-                "row_count": len(values),
-                "non_null": len(non_null),
-                "null_count": len(values) - len(non_null),
-                "distinct": len(counts),
+                "row_count": row_count,
+                "non_null": non_null,
+                "null_count": row_count - non_null,
+                "distinct": int(counts.shape[0]),
                 "top_values": [value for value, _ in top_values],
             }
         )

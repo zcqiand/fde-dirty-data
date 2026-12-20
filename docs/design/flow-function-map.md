@@ -25,7 +25,7 @@ flowchart TD
 | 步骤 | 名称 | 角色 | 输入 | 输出 | 状态流转 | 支撑功能子项 |
 |---|---|---|---|---|---|---|
 | S01 | 合成数据 | scripts/make_reports.py | 固定种子 20261219 | clean_rows / dirty_rows | 已上线 | M01.F01.I01 |
-| S02 | 体检与修复 | inspector | dirty_rows | 24 项体检表、字段画像、密度 | 已上线 | M01.F01.I01, M01.F01.I02, M01.F01.I03 |
+| S02 | 体检与修复 | inspector + tabular | dirty_rows | 24 项体检表、字段画像（pandas）、密度、200 行 parquet 往返 | 已上线 | M01.F01.I01, M01.F01.I02, M01.F01.I03 |
 | S03 | 异常注入与解析失败率 | injector | clean CSV | 12 类注入与解析失败率 | 已上线 | M02.F01.I01, M02.F01.I02 |
 | S04 | 契约违约报警 | contract | 契约 JSON + 合成行 | 报警触发率与误报率 | 已上线 | M03.F01.I01, M03.F01.I02 |
 | S05 | 语义漂移检测 | drift | 基线画像 + 6 种漂移 | 检出率与误报率 | 已上线 | M04.F01.I01, M04.F01.I02 |

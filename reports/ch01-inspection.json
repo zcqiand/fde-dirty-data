@@ -371,5 +371,28 @@
   "total_anomalies_before": 82,
   "anomaly_density_before": 0.017083,
   "total_anomalies_after": 0,
-  "anomaly_density_after": 0.0
+  "anomaly_density_after": 0.0,
+  "parquet_roundtrip": {
+    "engine": "pyarrow",
+    "format": "parquet",
+    "rows": 200,
+    "columns": [
+      "order_id",
+      "customer_id",
+      "customer_name",
+      "email",
+      "phone",
+      "created_at",
+      "updated_at",
+      "amount",
+      "currency",
+      "status",
+      "channel",
+      "region",
+      "qty",
+      "unit_price"
+    ],
+    "roundtrip_equal": true,
+    "sha256": "b1f1d4399bed9ad5312f550bca52abf0c26a158aa59c802ccbca2be345894fca"
+  }
 }

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 
 _LOCAL_TZ = timezone(timedelta(hours=8))
-_UTC = timezone.utc
+_UTC = UTC
 _MOJIBAKE_NAME = "合成客户甲".encode("gbk").decode("latin-1")
 _TZ_INSTANT = datetime(2026, 3, 15, 10, 30, tzinfo=_UTC)
 _TZ_EXPECTED = "2026-03-15T10:30:00Z"

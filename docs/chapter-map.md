@@ -5,7 +5,7 @@
 
 | 章 | 主题 | 建议 fn-ID | 读数报告 | 读数类型 |
 |---|---|---|---|---|
-| ch01 | 数据源体检 | M01.F01.I01, M01.F01.I02, M01.F01.I03 | reports/ch01-inspection.json | 24 项体检表（采样方法/字段画像/异常计数）+ 体检前后异常密度对比 |
+| ch01 | 数据源体检 | M01.F01.I01, M01.F01.I02, M01.F01.I03 | reports/ch01-inspection.json | 24 项体检表（采样方法/字段画像/异常计数）+ 体检前后异常密度对比 + pandas/pyarrow parquet 往返（200 行） |
 | ch02 | 异常 schema 注入器 | M02.F01.I01, M02.F01.I02 | reports/ch02-injection.json | 12 类异常注入 + 注入前后解析失败率对照 |
 | ch03 | 契约式接入 | M03.F01.I01, M03.F01.I02 | reports/ch03-contract.json | 字段级契约文件 + 违约报警触发率（与误报率） |
 | ch04 | 语义漂移 | M04.F01.I01, M04.F01.I02 | reports/ch04-drift.json | 漂移检测规则与阈值表 + 6 种注入后的检出率与误报率 |

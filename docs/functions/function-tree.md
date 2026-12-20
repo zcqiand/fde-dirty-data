@@ -41,8 +41,8 @@
 | 子项 ID | 名称 | 类型 | 交付 | 说明 | 状态 |
 |---|---|---|---|---|---|
 | M01.F01.I01 | 体检项注册表 | 接口 | 仅后端 | inspector.CHECKS：24 项 H01-H24，含维度、采样方法、说明 | 已上线 |
-| M01.F01.I02 | 采样执行与字段画像 | 接口 | 仅后端 | run_checks + field_profiles：逐项异常计数与 14 字段画像 | 已上线 |
-| M01.F01.I03 | 异常密度对比 | 接口 | 仅后端 | anomaly_density + inspect_dataset：体检前后同一数据集异常密度对比 | 已上线 |
+| M01.F01.I02 | 采样执行与字段画像 | 接口 | 仅后端 | run_checks + field_profiles（pandas 统计）：逐项异常计数与 14 字段画像 | 已上线 |
+| M01.F01.I03 | 异常密度对比 | 接口 | 仅后端 | anomaly_density + inspect_dataset：体检前后同一数据集异常密度对比 + 200 行 pyarrow parquet 往返回环 | 已上线 |
 
 ---
 
